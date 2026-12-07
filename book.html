@@ -2,7 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر نون">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <title>دفتر يوميات نون · الدفتر التفاعلي</title>
 <meta name="description" content="دفتر يوميات نون التفاعلي: دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس، من عمر 9 إلى 14 سنة.">
 <meta name="theme-color" content="#EE5A92">
@@ -11,7 +16,8 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="index.html" title="صفحة البداية"><img src="assets/img/noon_head.webp" alt="">دفتر يوميات نون</a>
+  <a class="brand" href="index.html" title="صفحة البداية"><img src="assets/img/noon_head.webp" alt=""><span class="brand-t">دفتر يوميات نون</span></a>
+  <span class="m-title" id="mTitle">دفتر يوميات نون</span>
   <span class="grow"></span>
   <div class="prog" role="progressbar" aria-label="تقدّمكِ في الدفتر"><i></i></div>
   <button class="iconbtn" data-font="-1" aria-label="تصغير الخط">أ-</button>
@@ -22,7 +28,22 @@
   <aside class="side"><nav id="nav" aria-label="فصول الدفتر"></nav></aside>
   <main class="main" id="main" tabindex="-1"></main>
 </div>
+<nav class="tabbar" aria-label="التنقل السريع">
+  <a href="#home" class="tb" data-tb="home"><img src="assets/img/noon_head.webp" alt="">البداية</a>
+  <button class="tb" data-sheet-open><img src="assets/img/i_notebook.webp" alt="">الفصول</button>
+  <a class="tb" id="tbPrev" href="#home"><span class="arr">→</span>السابق</a>
+  <a class="tb tb-next" id="tbNext" href="#c1"><span class="arr">←</span>التالي</a>
+</nav>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bg" data-sheet-close></div>
+  <div class="sheet-card" role="dialog" aria-label="فصول الدفتر">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><b>فصول الدفتر</b><span id="sheetProg"></span><button class="iconbtn" data-sheet-close aria-label="إغلاق">✕</button></div>
+    <div class="sheet-list" id="sheetList"></div>
+  </div>
+</div>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/book.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body>
 </html>

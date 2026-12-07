@@ -2,7 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر نون">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <title>دفتر يوميات نون · أنا أكبر… وأفهم!</title>
 <meta name="description" content="دفتر يوميات نون: دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس. اقرئيه تفاعليًا أو حمّليه للطباعة.">
 <meta name="theme-color" content="#EE5A92">
@@ -53,5 +58,6 @@
   ضمن مشروع: حماية وتمكين الشباب والمراهقين في قطاع غزة<br>
   المعلومات في هذا الدفتر توعوية عامة، ولا تغني عن استشارة الطبيبة عند الحاجة.
 </footer>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}</script>
 </body>
 </html>

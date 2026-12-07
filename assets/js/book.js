@@ -123,13 +123,33 @@
   var main = document.getElementById('main');
   function renderNav(cur) {
     var nav = document.getElementById('nav'), d = doneSet();
-    nav.innerHTML = '<a class="navitem' + (cur === 'home' ? ' on' : '') + '" href="#home"><img src="' + IMG + 'noon_head.webp" alt="" style="border-radius:50%">البداية<small>رسالة نون ورفيقات الرحلة</small></a>' +
+    var html = '<a class="navitem' + (cur === 'home' ? ' on' : '') + '" href="#home"><img src="' + IMG + 'noon_head.webp" alt="" style="border-radius:50%">البداية<small>رسالة نون ورفيقات الرحلة</small></a>' +
       CH.map(function (c) {
         return '<a class="navitem' + (cur === c.id ? ' on' : '') + (d[c.id] ? ' done' : '') + '" data-nav="' + c.id + '" href="#' + c.id + '">' + img(c.icon.replace(/^/, 'i_')) +
           '<span>' + esc(c.title) + '<small>' + esc(c.num === 'الختام' ? 'في الختام' : 'الفصل ' + c.num) + '</small></span><i class="ok" aria-hidden="true"></i></a>';
       }).join('') +
       '<a class="navitem' + (cur === 'parents' ? ' on' : '') + '" href="#parents">' + img('i_envelope') + 'رسالة إلى الأهل</a>' +
       '<a class="navitem' + (cur === 'end' ? ' on' : '') + '" href="#end">' + img('i_heart') + 'رسالة الختام من نون</a>';
+    nav.innerHTML = html;
+    var sl = document.getElementById('sheetList'); if (sl) sl.innerHTML = html;
+  }
+  var ORDER = ['home'].concat(CH.map(function (c) { return c.id; }), ['parents', 'end']);
+  var TITLES = { home: 'دفتر يوميات نون', parents: 'رسالة إلى الأهل', end: 'رسالة الختام' };
+  CH.forEach(function (c) { TITLES[c.id] = c.title; });
+  function setChrome(h) {
+    var i = ORDER.indexOf(h), mt = document.getElementById('mTitle');
+    if (mt) mt.textContent = TITLES[h] || 'دفتر يوميات نون';
+    var pv = document.getElementById('tbPrev'), nx = document.getElementById('tbNext');
+    if (pv) { pv.classList.toggle('off', i <= 0); pv.href = '#' + ORDER[Math.max(0, i - 1)]; }
+    if (nx) { nx.classList.toggle('off', i >= ORDER.length - 1); nx.href = '#' + ORDER[Math.min(ORDER.length - 1, i + 1)]; }
+    document.querySelectorAll('[data-tb]').forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tb') === h); });
+    var sp = document.getElementById('sheetProg'), d = doneSet();
+    if (sp) sp.textContent = 'أنجزتِ ' + CH.filter(function (c) { return d[c.id]; }).length + ' من ' + CH.length;
+  }
+  function sheet(open) {
+    var sh = document.getElementById('sheet'); if (!sh) return;
+    sh.classList.toggle('open', open); sh.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) { var on = sh.querySelector('.navitem.on'); if (on) on.scrollIntoView({ block: 'center' }); }
   }
 
   function homePage() {
@@ -184,13 +204,15 @@
       '<p style="font-size:14px;color:var(--muted);margin-top:16px">المعلومات في هذا الدفتر توعوية عامة، ولا تغني عن استشارة الطبيبة عند الحاجة.</p>';
   }
 
+  var swipeDir = '';
   function route() {
     var h = (location.hash || '#home').slice(1), i = CH.findIndex(function (c) { return c.id === h; });
     if (i >= 0) main.innerHTML = chapterPage(i);
     else if (h === 'parents') main.innerHTML = parentsPage();
     else if (h === 'end') main.innerHTML = endPage();
     else { h = 'home'; main.innerHTML = homePage(); }
-    renderNav(h); updateProgress();
+    renderNav(h); updateProgress(); setChrome(h); sheet(false);
+    if (swipeDir) { main.classList.remove('swipe-next', 'swipe-prev'); void main.offsetWidth; main.classList.add('swipe-' + swipeDir); swipeDir = ''; }
     window.scrollTo(0, 0); main.focus({ preventScroll: true });
     observe();
     document.title = (i >= 0 ? CH[i].title + ' · ' : '') + 'دفتر يوميات نون';
@@ -224,6 +246,8 @@
 
   /* ---------- التفاعل ---------- */
   document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-sheet-open]')) { sheet(true); return; }
+    if (e.target.closest('[data-sheet-close]')) { sheet(false); return; }
     var t = e.target.closest('[data-reveal]');
     if (t) { t.closest('.bubble').classList.remove('hidden'); t.remove(); return; }
     t = e.target.closest('[data-flip]'); if (t) { t.classList.toggle('on'); if (t.classList.contains('on') && !t.dataset.seen) { t.dataset.seen = 1; burst(t); } return; }
@@ -267,5 +291,21 @@
   });
   document.documentElement.style.setProperty('--fs', store.get('fs', 17) + 'px');
   window.addEventListener('hashchange', route);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
+  /* السحب بين الصفحات على الهاتف (يمين/يسار) */
+  var sx = 0, sy = 0, st = 0, ok = false;
+  main.addEventListener('touchstart', function (e) {
+    var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+    ok = !e.target.closest('.tw, .chips, input, textarea, .flip, .diagram');
+  }, { passive: true });
+  main.addEventListener('touchend', function (e) {
+    if (!ok || window.innerWidth > 860) return;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6 || Date.now() - st > 700) return;
+    var h = (location.hash || '#home').slice(1), i = ORDER.indexOf(h); if (i < 0) i = 0;
+    var j = dx < 0 ? i + 1 : i - 1;   /* في الاتجاه العربي: السحب لليسار = التالي */
+    if (j < 0 || j >= ORDER.length) return;
+    swipeDir = dx < 0 ? 'next' : 'prev'; location.hash = ORDER[j];
+  }, { passive: true });
   route();
 })();
