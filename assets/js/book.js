@@ -192,14 +192,41 @@
     else { h = 'home'; main.innerHTML = homePage(); }
     renderNav(h); updateProgress();
     window.scrollTo(0, 0); main.focus({ preventScroll: true });
+    observe();
     document.title = (i >= 0 ? CH[i].title + ' · ' : '') + 'دفتر يوميات نون';
+  }
+
+  /* ---------- ظهور تدريجي عند التمرير ---------- */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+  function observe() {
+    var els = main.querySelectorAll('.blocks > *');
+    els.forEach(function (el, i) {
+      if (!io) { el.classList.add('in-view'); return; }
+      el.style.transitionDelay = (i < 4 ? i * 70 : 0) + 'ms';
+      io.observe(el);
+    });
+  }
+  function burst(from) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var r = from.getBoundingClientRect(), icons = ['i_star', 'i_heart', 'i_flower', 'i_sparkle', 'i_star2', 'i_heart2'];
+    for (var k = 0; k < 14; k++) {
+      var im = document.createElement('img'); im.className = 'burst'; im.alt = '';
+      im.src = IMG + icons[k % icons.length] + '.webp';
+      var a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120;
+      im.style.left = (r.left + r.width / 2 - 17) + 'px'; im.style.top = (r.top + r.height / 2 - 17) + 'px';
+      im.style.setProperty('--dx', Math.cos(a) * d + 'px'); im.style.setProperty('--dy', (Math.sin(a) * d - 60) + 'px');
+      im.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg');
+      document.body.appendChild(im); setTimeout(function (x) { return function () { x.remove(); }; }(im), 1200);
+    }
   }
 
   /* ---------- التفاعل ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-reveal]');
     if (t) { t.closest('.bubble').classList.remove('hidden'); t.remove(); return; }
-    t = e.target.closest('[data-flip]'); if (t) { t.classList.toggle('on'); return; }
+    t = e.target.closest('[data-flip]'); if (t) { t.classList.toggle('on'); if (t.classList.contains('on') && !t.dataset.seen) { t.dataset.seen = 1; burst(t); } return; }
     t = e.target.closest('[data-step]');
     if (t) {
       var box = t.closest('[data-steps]'), k = +t.getAttribute('data-step');
@@ -211,7 +238,7 @@
     if (t) {
       var id = t.getAttribute('data-done'), d = doneSet(); d[id] = !d[id]; store.set('done', d);
       t.classList.toggle('on', d[id]); t.innerHTML = '<span>' + (d[id] ? '✓' : '') + '</span>' + (d[id] ? 'أنجزتُ هذا الفصل!' : 'أنجزتُ هذا الفصل؟ اضغطي هنا');
-      updateProgress(); if (d[id]) toast('رائع! أضفتِ نجمة جديدة إلى دفتركِ', 'i_star');
+      updateProgress(); if (d[id]) { burst(t); toast('رائع! أضفتِ نجمة جديدة إلى دفتركِ', 'i_star'); }
       return;
     }
     t = e.target.closest('[data-font]');
@@ -222,7 +249,13 @@
   });
   document.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.matches('[data-save-check]')) { store.set(t.getAttribute('data-save-check'), t.checked); var l = t.closest('.check'); if (l) l.classList.toggle('on', t.checked); }
+    if (t.matches('[data-save-check]')) {
+      store.set(t.getAttribute('data-save-check'), t.checked); var l = t.closest('.check'); if (l) l.classList.toggle('on', t.checked);
+      if (t.checked && t.getAttribute('data-save-check').indexOf('bag:') === 0) {
+        var all = document.querySelectorAll('[data-save-check^="bag:"]'), n = 0; all.forEach(function (x) { if (x.checked) n++; });
+        if (n === all.length) { burst(t); toast('حقيبتكِ جاهزة! أحسنتِ', 'i_pouch'); }
+      }
+    }
   });
   document.addEventListener('input', function (e) {
     var t = e.target;
