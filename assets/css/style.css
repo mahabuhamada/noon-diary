@@ -353,7 +353,7 @@ details.qa .ans{animation:fadeUp .4s ease}
 .lp-nun img{position:absolute;inset:0;width:100%;height:auto}
 .lp-nun-w{filter:brightness(0) invert(1);opacity:.85;transform:translate(-1.2%,1.1%)}
 .lp-nun .stk{inset:auto;height:auto}
-.lp-nun .stk-diary{width:19%;right:8%;top:6%;transform:rotate(-5deg) scaleX(-1)}
+.lp-nun .stk-diary{width:19%;right:13%;top:6%;transform:rotate(-5deg) scaleX(-1)}
 .lp-nun .stk-h1{width:11%;right:57%;top:-22%;transform:rotate(-10deg)}
 .lp-nun .stk-h2{width:9%;right:49%;top:-14%;transform:rotate(8deg)}
 .lp-nun .stk-mag{width:14%;left:-14%;top:76%}
