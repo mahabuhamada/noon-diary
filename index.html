@@ -8,51 +8,67 @@
 <meta name="apple-mobile-web-app-title" content="دفتر نون">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
-<title>دفتر يوميات نون · أنا أكبر… وأفهم!</title>
+<title>دفتر يوميات نون · أنا أكبر… أنا أفهم!</title>
 <meta name="description" content="دفتر يوميات نون: دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس. اقرئيه تفاعليًا أو حمّليه للطباعة.">
-<meta name="theme-color" content="#EE5A92">
+<meta name="theme-color" content="#F7C6DA">
 <link rel="icon" href="assets/img/noon_head.webp">
-<link rel="stylesheet" href="assets/css/style.css?v=beef2">
+<link rel="preload" as="image" href="assets/img/cover_art.webp">
+<link rel="stylesheet" href="assets/css/style.css?v=kid3">
 </head>
-<body>
-<div class="landing">
-  <div class="top"><div class="logos"><img src="assets/img/logo_sdf.webp" alt="المنتدى الاجتماعي التنموي"><img src="assets/img/logo_unfpa.svg" alt="صندوق الأمم المتحدة للسكان UNFPA"></div></div>
-  <section class="hero">
-    <div class="hero-text">
-      <span class="pill">دفتر يوميات</span>
-      <h1>نون</h1>
-      <span class="tag">أنا أكبر… وأفهم!</span>
-      <p class="lead">دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس</p>
-      <span class="age">من عمر 9 إلى 14 سنة</span>
+<body class="lp-body">
+<main class="lp">
+  <section class="lp-hero" aria-label="دفتر يوميات نون">
+    <img class="lp-art" src="assets/img/cover_art.webp" alt="نون تمشي على طريق من صفحات دفترها بين الورود" fetchpriority="high">
+    <div class="lp-fade-top"></div>
+    <div class="lp-fade-bot"></div>
+
+    <div class="lp-logos">
+      <img src="assets/img/logo_sdf.webp" alt="المنتدى الاجتماعي التنموي">
+      <img src="assets/img/logo_unfpa.svg" alt="صندوق الأمم المتحدة للسكان UNFPA">
     </div>
-    <div class="hero-art">
-      <img class="float" src="assets/img/i_heart.webp" alt="" style="top:8%;right:6%">
-      <img class="float" src="assets/img/i_star.webp" alt="" style="top:30%;left:4%;animation-delay:-2s">
-      <img class="float" src="assets/img/i_flower.webp" alt="" style="bottom:12%;right:2%;animation-delay:-1s">
-      <img class="noon" src="assets/img/noon_walk.webp" alt="نون تمشي بحقيبتها مبتسمة">
-    </div>
-  </section>
-  <section class="choices" aria-label="اختاري طريقة القراءة">
-    <a class="choice" href="book.html">
-      <img src="assets/img/i_notebook.webp" alt="">
-      <div><h2>الدفتر التفاعلي</h2><p>اقرئي الفصول، اكشفي الأجوبة، اقلبي بطاقات الخرافات، جهّزي حقيبتكِ، وسجّلي تقويم دورتكِ.</p><span class="go">ابدئي الرحلة</span></div>
-    </a>
-    <a class="choice blue" href="downloads/noon-diary-A4.pdf" download>
-      <img src="assets/img/i_book.webp" alt="">
-      <div><h2>الكتيّب للطباعة</h2><p>نسخة PDF بقياس A4 (44 صفحة) للقراءة على الجهاز أو للطباعة الورقية.</p><span class="go">تحميل PDF</span></div>
-    </a>
-  </section>
-  <section class="cast">
-    <h3>رفيقات الرحلة</h3>
-    <div class="cast-row">
-      <div class="cast-card"><img src="assets/img/noon_head.webp" alt=""><b>نون</b><span>فضولية ومرحة، تسأل أسئلتنا جميعًا</span></div>
-      <div class="cast-card"><img src="assets/img/mom_head.webp" alt=""><b>ماما</b><span>تجيب بخبرتها وحنانها</span></div>
-      <div class="cast-card"><img src="assets/img/salma_head.webp" alt=""><b>د. سلمى</b><span>تشرح كيف يعمل الجسم</span></div>
-      <div class="cast-card"><img src="assets/img/rana_head.webp" alt=""><b>مس رنا</b><span>المرشدة، للمشاعر والصداقة</span></div>
+
+    <h1 class="lp-title">
+      <span class="sr">دفتر يوميات نون: أنا أكبر… أنا أفهم!</span>
+      <span class="lp-side lp-side-r" aria-hidden="true">دفتر<br>يوميات</span>
+      <span class="lp-nun" aria-hidden="true">
+        <img class="lp-nun-w" src="assets/img/nun_letters.webp" alt="">
+        <img class="lp-nun-c" src="assets/img/nun_letters.webp" alt="">
+        <img class="stk stk-diary" src="assets/img/stk_diary.webp" alt="">
+        <img class="stk stk-h1" src="assets/img/stk_heart_pink.webp" alt="">
+        <img class="stk stk-h2" src="assets/img/stk_heart_blue.webp" alt="">
+        <img class="stk stk-mag" src="assets/img/stk_magnifier.webp" alt="">
+      </span>
+      <span class="lp-side lp-side-l" aria-hidden="true">أنا أكبر…<br>أنا أفهم!</span>
+    </h1>
+    <svg class="lp-waves" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#F6A3C6" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M0 8 C130 0 270 16 400 8 S670 0 800 8"/><path d="M0 16 C130 8 270 24 400 16 S670 8 800 16"/><path d="M0 24 C130 16 270 32 400 24 S670 16 800 24"/><path d="M0 32 C130 24 270 40 400 32 S670 24 800 32"/></g></svg>
+
+    <div class="lp-cta">
+      <p class="lp-lead">دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس <span class="lp-age">9 – 14 سنة</span></p>
+      <div class="lp-btns">
+        <a class="lp-btn lp-btn-main" href="book.html"><img src="assets/img/i_notebook.webp" alt=""><span><b>افتحي الدفتر</b><small>اقرئي والعبي واكتشفي</small></span></a>
+        <a class="lp-btn" href="downloads/noon-diary-A4.pdf" download><img src="assets/img/i_book.webp" alt=""><span><b>الكتيّب للطباعة</b><small>PDF بقياس A4</small></span></a>
+      </div>
     </div>
   </section>
-  <div class="waves"></div>
-</div>
+
+  <section class="lp-more">
+    <h2 class="lp-h2">شو رح تلاقي جوّا الدفتر؟</h2>
+    <div class="lp-feats">
+      <div class="lp-feat"><img src="assets/img/i_magnifier.webp" alt=""><b>اكشفي الأجوبة</b><span>أسئلة نون وأجوبة ماما ود. سلمى ومس رنا</span></div>
+      <div class="lp-feat"><img src="assets/img/i_star.webp" alt=""><b>خرافة أم حقيقة؟</b><span>اقلبي البطاقات واكتشفي</span></div>
+      <div class="lp-feat"><img src="assets/img/i_pouch.webp" alt=""><b>جهّزي حقيبتكِ</b><span>قائمة تحفظ اختياراتكِ</span></div>
+      <div class="lp-feat"><img src="assets/img/i_calendar.webp" alt=""><b>تقويمي</b><span>سجّلي أيامكِ بسهولة</span></div>
+    </div>
+
+    <h2 class="lp-h2">رفيقات الرحلة</h2>
+    <div class="lp-cast">
+      <div class="lp-mate"><img src="assets/img/noon_head.webp" alt=""><b>نون</b><span>فضولية ومرحة، تسأل أسئلتنا</span></div>
+      <div class="lp-mate"><img src="assets/img/mom_head.webp" alt=""><b>ماما</b><span>تجيب بخبرتها وحنانها</span></div>
+      <div class="lp-mate"><img src="assets/img/salma_head.webp" alt=""><b>د. سلمى</b><span>تشرح كيف يعمل الجسم</span></div>
+      <div class="lp-mate"><img src="assets/img/rana_head.webp" alt=""><b>مس رنا</b><span>للمشاعر والصداقة</span></div>
+    </div>
+  </section>
+</main>
 <footer class="foot">
   <b>المنتدى الاجتماعي التنموي</b> · بدعم من صندوق الأمم المتحدة للسكان (UNFPA)<br>
   ضمن مشروع: حماية وتمكين الشباب والمراهقين في قطاع غزة<br>

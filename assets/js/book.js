@@ -299,7 +299,7 @@
     ok = !e.target.closest('.tw, .chips, input, textarea, .flip, .diagram');
   }, { passive: true });
   main.addEventListener('touchend', function (e) {
-    if (!ok || window.innerWidth > 860) return;
+    if (!ok || (window.innerWidth > 860 && !(window.innerHeight <= 520 && window.innerWidth > window.innerHeight))) return;
     var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
     if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6 || Date.now() - st > 700) return;
     var h = (location.hash || '#home').slice(1), i = ORDER.indexOf(h); if (i < 0) i = 0;
