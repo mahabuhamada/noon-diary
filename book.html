@@ -12,7 +12,7 @@
 <meta name="description" content="دفتر يوميات نون التفاعلي: دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس، من عمر 9 إلى 14 سنة.">
 <meta name="theme-color" content="#F7C6DA">
 <link rel="icon" href="assets/img/noon_head.webp">
-<link rel="stylesheet" href="assets/css/style.css?v=kid8">
+<link rel="stylesheet" href="assets/css/style.css?v=kid9">
 </head>
 <body>
 <header class="bar">
@@ -42,8 +42,30 @@
     <div class="sheet-list" id="sheetList"></div>
   </div>
 </div>
-<script src="assets/js/data.js?v=kid8"></script>
-<script src="assets/js/book.js?v=kid8"></script>
+<script src="assets/js/data.js?v=kid9"></script>
+<script src="assets/js/book.js?v=kid9"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
+<div class="mate-pop" id="matePop" role="dialog" aria-modal="true" aria-labelledby="mpName" hidden>
+  <div class="mate-card">
+    <button class="mate-x" type="button" aria-label="إغلاق">×</button>
+    <img class="mate-img" id="mpImg" alt="">
+    <div class="mate-txt"><b class="mate-name" id="mpName"></b>
+    <p class="mate-desc" id="mpDesc"></p></div>
+    <i class="mate-timer" aria-hidden="true"></i>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('matePop'),img=document.getElementById('mpImg'),nm=document.getElementById('mpName'),ds=document.getElementById('mpDesc'),t=null,last=null;
+  function close(){pop.classList.remove('show');clearTimeout(t);setTimeout(function(){pop.hidden=true},260);if(last&&document.body.contains(last))last.focus();}
+  function open(btn){last=btn;img.src=btn.dataset.mateFull;img.alt=btn.dataset.mateName;nm.textContent=btn.dataset.mateName;ds.textContent=btn.dataset.mateDesc;
+    pop.hidden=false;var tm=pop.querySelector('.mate-timer');tm.style.animation='none';void tm.offsetWidth;tm.style.animation='';
+    requestAnimationFrame(function(){pop.classList.add('show')});pop.querySelector('.mate-x').focus();clearTimeout(t);t=setTimeout(close,20000);}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-mate-full]');if(b)open(b);});
+  pop.querySelector('.mate-x').addEventListener('click',close);
+  pop.addEventListener('click',function(e){if(e.target===pop)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close()});
+})();
+</script>
 </body>
 </html>

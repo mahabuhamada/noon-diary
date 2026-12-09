@@ -163,7 +163,8 @@
        ['mom', 'ماما', 'أم نون، مرّت بالرحلة نفسها قبل سنوات.', 'تجيب بخبرتها وحنانها، وتحكي لنا قصصها.'],
        ['salma', 'د. سلمى', 'طبيبة تهتم بصحة البنات.', 'تشرح كيف يعمل الجسم من الداخل بكلام بسيط.'],
        ['rana', 'مس رنا', 'المرشدة في مدرسة نون.', 'تساعدنا في المشاعر والصداقة والمواقف في المدرسة.']].map(function (p) {
-        return '<div class="card" style="display:flex;gap:12px;align-items:center">' + av(p[0]) + '<div><b>' + p[1] + '</b><p style="font-size:15px;line-height:1.5">' + p[2] + ' ' + p[3] + '</p></div></div>';
+        var full = p[0] === 'noon' ? 'noon_stand' : p[0] + '_full';
+        return '<button type="button" class="card mate-card-btn" data-mate-full="' + IMG + full + '.webp" data-mate-name="' + p[1] + '" data-mate-desc="' + p[2] + ' ' + p[3] + '" style="display:flex;gap:12px;align-items:center;text-align:start;font:inherit;color:inherit;cursor:pointer;width:100%">' + av(p[0]) + '<div><b>' + p[1] + '</b><p style="font-size:15px;line-height:1.5">' + p[2] + ' ' + p[3] + '</p><small style="color:var(--pink-d);font-weight:700">اضغطي لتتعرّفي عليها ←</small></div></button>';
       }).join('') + '</div>' +
       '<h2 style="color:var(--blue-d)">فهرس الرحلة <small style="font-size:16px;color:var(--muted)">أنجزتِ <span id="progLabel"></span></small></h2><div class="home-grid">' +
       CH.map(function (c) {
