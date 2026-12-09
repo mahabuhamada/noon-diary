@@ -451,3 +451,23 @@ body:not(.lp-body){background:#FFFBFD url("data:image/svg+xml;utf8,<svg xmlns='h
   .home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .badge-toast{bottom:calc(60px + env(safe-area-inset-bottom))}
 }
+
+/* بطاقة الشخصية المنبثقة */
+button.lp-mate{font:inherit;border:0;cursor:pointer;transition:transform .2s}
+button.lp-mate:active{transform:scale(.97)}
+@media (hover:hover){button.lp-mate:hover{transform:translateY(-3px)}}
+.mate-pop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(60,20,50,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.mate-pop.show{opacity:1}
+.mate-card{position:relative;width:min(380px,92vw);max-height:88svh;background:linear-gradient(175deg,#FFE7F0,#FFF6F0 55%,#EEF2FF);border-radius:28px;padding:18px 18px 22px;text-align:center;box-shadow:0 20px 50px rgba(120,20,80,.3);border:3px solid #fff;display:flex;flex-direction:column;align-items:center;overflow:hidden;transform:translateY(24px) scale(.94);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.mate-pop.show .mate-card{transform:none}
+.mate-img{height:min(56svh,460px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(120,20,80,.2))}
+.mate-txt{display:flex;flex-direction:column}.mate-name{margin-top:8px;font-size:24px;color:var(--pink-d)}
+.mate-desc{margin:4px 0 0;font-size:16px;line-height:1.6;color:var(--ink)}
+.mate-x{position:absolute;top:10px;inset-inline-end:10px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--pink-d);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(120,20,80,.18);z-index:2}
+.mate-timer{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--g-pink);transform-origin:right;animation:mateT 20s linear forwards}
+@keyframes mateT{to{transform:scaleX(0)}}
+@media (orientation:landscape) and (max-height:520px){.mate-card{flex-direction:row;gap:14px;width:min(560px,92vw);text-align:start}.mate-img{height:78svh}.mate-txt{align-self:center}}
+.mate-pop[hidden]{display:none}
+/* دائرة الإنجاز: فاضية، وبعد الضغط صح أخضر */
+.done-btn span{box-shadow:inset 0 0 0 2.5px rgba(90,30,0,.18);color:#1F9E55;font-size:22px;font-weight:900;line-height:1}
+.done-btn.on span{box-shadow:inset 0 0 0 2.5px #fff;animation:popIn .35s cubic-bezier(.3,1.6,.5,1)}

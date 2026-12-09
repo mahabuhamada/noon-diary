@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#F7C6DA">
 <link rel="icon" href="assets/img/noon_head.webp">
 <link rel="preload" as="image" href="assets/img/noon_walk.webp">
-<link rel="stylesheet" href="assets/css/style.css?v=kid6">
+<link rel="stylesheet" href="assets/css/style.css?v=kid8">
 </head>
 <body class="lp-body">
 <main class="lp">
@@ -69,10 +69,10 @@
 
     <h2 class="lp-h2">رفيقات الرحلة</h2>
     <div class="lp-cast">
-      <div class="lp-mate"><img src="assets/img/noon_head.webp" alt=""><b>نون</b><span>فضولية ومرحة، تسأل أسئلتنا</span></div>
-      <div class="lp-mate"><img src="assets/img/mom_head.webp" alt=""><b>ماما</b><span>تجيب بخبرتها وحنانها</span></div>
-      <div class="lp-mate"><img src="assets/img/salma_head.webp" alt=""><b>د. سلمى</b><span>تشرح كيف يعمل الجسم</span></div>
-      <div class="lp-mate"><img src="assets/img/rana_head.webp" alt=""><b>مس رنا</b><span>للمشاعر والصداقة</span></div>
+      <button class="lp-mate" type="button" data-full="assets/img/noon_stand.webp" data-desc="بنت فضولية ومرحة في الصف السادس، تحب الرسم وتكتب أسئلتها في دفتر يومياتها."><img src="assets/img/noon_head.webp" alt=""><b>نون</b><span>فضولية ومرحة، تسأل أسئلتنا</span></button>
+      <button class="lp-mate" type="button" data-full="assets/img/mom_full.webp" data-desc="أم نون، تجيب عن الأسئلة بخبرتها وحنانها، وتطمئن قلب ابنتها دائمًا."><img src="assets/img/mom_head.webp" alt=""><b>ماما</b><span>تجيب بخبرتها وحنانها</span></button>
+      <button class="lp-mate" type="button" data-full="assets/img/salma_full.webp" data-desc="طبيبة تشرح بلغة بسيطة كيف يعمل الجسم وماذا يحدث في البلوغ."><img src="assets/img/salma_head.webp" alt=""><b>د. سلمى</b><span>تشرح كيف يعمل الجسم</span></button>
+      <button class="lp-mate" type="button" data-full="assets/img/rana_full.webp" data-desc="المرشدة في المدرسة، تساعد في المشاعر والصداقة والثقة بالنفس."><img src="assets/img/rana_head.webp" alt=""><b>مس رنا</b><span>للمشاعر والصداقة</span></button>
     </div>
   </section>
 </main>
@@ -81,6 +81,28 @@
   ضمن مشروع: حماية وتمكين الشباب والمراهقين في قطاع غزة<br>
   المعلومات في هذا الدفتر توعوية عامة، ولا تغني عن استشارة الطبيبة عند الحاجة.
 </footer>
+<div class="mate-pop" id="matePop" role="dialog" aria-modal="true" aria-labelledby="mpName" hidden>
+  <div class="mate-card">
+    <button class="mate-x" type="button" aria-label="إغلاق">×</button>
+    <img class="mate-img" id="mpImg" alt="">
+    <div class="mate-txt"><b class="mate-name" id="mpName"></b>
+    <p class="mate-desc" id="mpDesc"></p></div>
+    <i class="mate-timer" aria-hidden="true"></i>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('matePop'),img=document.getElementById('mpImg'),nm=document.getElementById('mpName'),ds=document.getElementById('mpDesc'),t=null,last=null;
+  function close(){pop.classList.remove('show');clearTimeout(t);setTimeout(function(){pop.hidden=true},260);if(last)last.focus();}
+  function open(btn){last=btn;img.src=btn.dataset.full;img.alt=btn.querySelector('b').textContent;nm.textContent=btn.querySelector('b').textContent;ds.textContent=btn.dataset.desc;
+    pop.hidden=false;var tm=pop.querySelector('.mate-timer');tm.style.animation='none';void tm.offsetWidth;tm.style.animation='';
+    requestAnimationFrame(function(){pop.classList.add('show')});pop.querySelector('.mate-x').focus();clearTimeout(t);t=setTimeout(close,20000);}
+  document.querySelectorAll('.lp-mate').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+  pop.querySelector('.mate-x').addEventListener('click',close);
+  pop.addEventListener('click',function(e){if(e.target===pop)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close()});
+})();
+</script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}</script>
 </body>
 </html>
