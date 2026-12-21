@@ -174,6 +174,15 @@
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600);
   }
 
+  function saveOwner() {
+    var inp = document.getElementById('ownerIn'); if (!inp) return;
+    var v = inp.value.trim(); inp.value = v; store.set('owner', v);
+    var ok = document.querySelector('.ownerok');
+    if (ok) { ok.textContent = v ? '✓ تم الحفظ' : 'تم مسح الاسم'; ok.classList.add('on'); clearTimeout(saveOwner.t); saveOwner.t = setTimeout(function () { ok.classList.remove('on'); }, 2200); }
+    inp.blur();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'ownerIn') { e.preventDefault(); saveOwner(); } });
+
   /* ---------- القائمة الجانبية ---------- */
   var main = document.getElementById('main');
   function navItem(id, ic, title, small, cur, d) {
@@ -232,7 +241,7 @@
     var comp2 = D.companions2.paras;
     var html = '<section class="welcome"><img src="' + IMG + 'noon_happy.webp" alt="نون">' +
       '<div><small class="kick">الصفحة الأولى من دفتري</small><h1>' + esc(L.title) + '</h1>' + L.paras.map(function (p) {
-        if (/لـِ?\s*:/.test(p)) return '<label class="ownerline"><span>' + esc(p.replace(/[.…\s]+$/, '')) + '</span><input class="field" data-save="owner" value="' + esc(store.get('owner', '')) + '" placeholder="اكتبي اسمكِ"></label>';
+        if (/لـِ?\s*:/.test(p)) return '<div class="ownerline"><label for="ownerIn">' + esc(p.replace(/[.…\s]+$/, '')) + '</label><input class="field" id="ownerIn" data-save="owner" value="' + esc(store.get('owner', '')) + '" placeholder="اكتبي اسمكِ" enterkeyhint="done"><button type="button" class="ownersave" data-owner-save>حفظ</button><span class="ownerok" role="status" aria-live="polite"></span></div>';
         if (p.indexOf('صديقتكِ') === 0) return '<b class="sig">' + esc(p) + '</b>';
         return '<p>' + esc(p) + '</p>';
       }).join('') + '</div></section>';
@@ -463,6 +472,8 @@
       updateProgress(); if (d[did]) { burst(t); toast('رائع! أضفتِ نجمة جديدة إلى دفتركِ', 'i_star'); }
       return;
     }
+    t = e.target.closest('[data-owner-save]');
+    if (t) { saveOwner(); return; }
     t = e.target.closest('[data-font]');
     if (t) {
       var fs = Math.min(22, Math.max(15, store.get('fs', 17) + (+t.getAttribute('data-font'))));

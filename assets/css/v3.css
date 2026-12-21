@@ -190,3 +190,13 @@ textarea.notes{min-height:52vh;background:repeating-linear-gradient(#fff 0 33px,
   body.sheet-on .helpfab{display:none}
 }
 @media (max-width:860px) and (min-width:560px), (max-height:520px) and (orientation:landscape){.sheet-list .navitem{min-height:54px}}
+
+/* ---- زر حفظ الاسم ---- */
+.ownerline{flex-wrap:wrap}
+.ownerline .field{flex:1;min-width:150px}
+.ownersave{height:44px;padding:0 20px;border:0;border-radius:14px;background:var(--g-pink);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(214,76,140,.25)}
+.ownersave:hover{filter:brightness(1.06)}
+.ownersave:active{transform:scale(.96)}
+.ownerok{font-size:14px;font-weight:700;color:#2e9e5b;opacity:0;transition:opacity .3s}
+.ownerok.on{opacity:1}
+@media (max-width:600px){.ownerline>label{flex-basis:100%}.ownerline .field{min-width:0}.ownerok{flex-basis:100%}}
