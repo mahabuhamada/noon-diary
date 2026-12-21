@@ -12,20 +12,26 @@
 <meta name="description" content="دفتر يوميات نون التفاعلي: دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس، من عمر 10 إلى 14 سنة.">
 <meta name="theme-color" content="#F7C6DA">
 <link rel="icon" href="assets/img/noon_head.webp">
-<link rel="stylesheet" href="assets/css/style.css?v=v3c">
-<link rel="stylesheet" href="assets/css/v3.css?v=v3c">
+<link rel="stylesheet" href="assets/css/style.css?v=v3d">
+<link rel="stylesheet" href="assets/css/v3.css?v=v3d">
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="index.html" title="صفحة البداية"><img src="assets/img/noon_head.webp" alt=""><span class="brand-col"><span class="brand-t">دفتر يوميات نون</span><span class="prog" role="progressbar" aria-label="تقدّمكِ في الدفتر"><i></i></span></span></a>
   <span class="m-title" id="mTitle">دفتر يوميات نون</span>
-  <span class="grow"></span>
+  <div class="hsearch" role="search">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <input id="hsIn" type="search" placeholder="ابحثي في الدفتر… مثلًا: المغص، الفوطة، الحزن" aria-label="بحث في الدفتر" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="hs-x" data-hs-clear aria-label="مسح البحث" hidden>✕</button>
+  </div>
   <div class="tools">
-    <button class="iconbtn sbtn" data-search-open aria-label="بحث في الدفتر"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="sbl">بحث</span></button>
+
     <div class="fzgrp" role="group" aria-label="حجم الخط"><button class="fz" data-font="-1" aria-label="تصغير الخط">أ−</button><span class="fzl">الخط</span><button class="fz" data-font="1" aria-label="تكبير الخط">أ+</button></div>
     <a class="pdfbtn" href="index.html#download" aria-label="تحميل الكتيّب PDF"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل PDF</a>
   </div>
 </header>
+<div class="hsback" id="hsBack" data-hs-close hidden></div>
+<div class="hspanel" id="hsPanel" hidden></div>
 <div class="layout">
   <aside class="side"><nav id="nav" aria-label="فصول الدفتر"></nav></aside>
   <main class="main" id="main" tabindex="-1"></main>
@@ -45,15 +51,10 @@
   </div>
 </div>
 <button class="helpfab" data-help aria-label="أحتاج مساعدة"><img src="assets/img/i_heart2.webp" alt="">مساعدة</button>
-<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="بحث في الدفتر" hidden>
-  <div class="srch-card">
-    <div class="srch-top"><input id="srchIn" type="search" placeholder="ابحثي في الدفتر كله…" aria-label="كلمة البحث" autocomplete="off"><button class="iconbtn" data-search-close aria-label="إغلاق">✕</button></div>
-    <div class="srch-res" id="srchRes"></div>
-  </div>
-</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mcard"><button class="mx" type="button" aria-label="إغلاق">×</button><div class="mbody"></div></div></div>
-<script src="assets/js/data.js?v=v3c"></script>
-<script src="assets/js/book.js?v=v3c"></script>
+<script src="assets/js/data.js?v=v3d"></script>
+<script src="assets/js/book.js?v=v3d"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 <div class="mate-pop" id="matePop" role="dialog" aria-modal="true" aria-labelledby="mpName" hidden>
   <div class="mate-card">
