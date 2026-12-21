@@ -183,7 +183,7 @@
   function navHead(t) { return '<div class="navhead">' + esc(t) + '</div>'; }
   function renderNav(cur) {
     var d = doneSet();
-    var html = '<a class="navitem' + (cur === 'home' ? ' on' : '') + '" href="#home"><img src="' + IMG + 'noon_head.webp" alt="" style="border-radius:50%">البداية<small>رسالة نون ورفيقات الرحلة</small></a>';
+    var html = '<a class="navitem' + (cur === 'home' ? ' on' : '') + '" href="#home"><img src="' + IMG + 'noon_head.webp" alt="" style="border-radius:50%">البداية<small>رسالة نون ورفقاء الرحلة</small></a>';
     var part = 0;
     CH.forEach(function (c) {
       if (c.part !== part) {
@@ -239,7 +239,7 @@
     if (last && last.h && last.h !== 'home' && TITLES[last.h]) html += '<a class="resume" href="#' + last.h + '">' + img('i_star') + '<span><small>أكملي من حيث توقفتِ</small><b>' + esc(TITLES[last.h]) + '</b></span><i>←</i></a>';
     var mk = CH.filter(function (c) { return m[c.id]; });
     if (mk.length) html += '<h2 class="sec">فصولي المحفوظة ★</h2><div class="home-grid">' + mk.map(function (c) { return hcard(c, d, m); }).join('') + '</div>';
-    html += '<h2 class="sec">رفيقات الرحلة</h2><div class="mates">' +
+    html += '<h2 class="sec">رفقاء الرحلة</h2><div class="mates">' +
       D.companions.map(function (p, i) { return mateCard(MATES[i][0], p[0], p[1] + ' ' + p[2]); }).join('') +
       mateCard('majd', 'مجد', comp2[2] + ' ' + comp2[4], 'من الجزء الثاني') + mateCard('sara', 'سارة', comp2[7] + ' ' + comp2[9], 'من الجزء الثاني') + '</div>';
     html += '<h2 class="sec">كيف أقرأ هذا الدفتر؟</h2><div class="howto"><p>' + esc(D.howto[0]) + '</p><div class="grid2">' +
