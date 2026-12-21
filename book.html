@@ -9,10 +9,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <title>دفتر يوميات نون · الدفتر التفاعلي</title>
-<meta name="description" content="دفتر يوميات نون التفاعلي: دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس، من عمر 9 إلى 14 سنة.">
+<meta name="description" content="دفتر يوميات نون التفاعلي: دليل اليافعات لفهم البلوغ والدورة الشهرية والعناية بالنفس، من عمر 10 إلى 14 سنة.">
 <meta name="theme-color" content="#F7C6DA">
 <link rel="icon" href="assets/img/noon_head.webp">
-<link rel="stylesheet" href="assets/css/style.css?v=kid9">
+<link rel="stylesheet" href="assets/css/style.css?v=v3a">
+<link rel="stylesheet" href="assets/css/v3.css?v=v3a">
 </head>
 <body>
 <header class="bar">
@@ -20,9 +21,10 @@
   <span class="m-title" id="mTitle">دفتر يوميات نون</span>
   <span class="grow"></span>
   <div class="prog" role="progressbar" aria-label="تقدّمكِ في الدفتر"><i></i></div>
-  <button class="iconbtn" data-font="-1" aria-label="تصغير الخط">أ-</button>
-  <button class="iconbtn" data-font="1" aria-label="تكبير الخط">أ+</button>
-  <a class="iconbtn" href="downloads/noon-diary-A4-A5.pdf?v=2614" download="دفتر يوميات نون - A4-A5.pdf" style="display:flex;align-items:center;text-decoration:none" aria-label="تحميل الكتيّب PDF بقياس A4 / A5">PDF</a>
+  <button class="iconbtn sbtn" data-search-open aria-label="بحث في الدفتر"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="sbl">بحث</span></button>
+  <button class="iconbtn fz" data-font="-1" aria-label="تصغير الخط">أ-</button>
+  <button class="iconbtn fz" data-font="1" aria-label="تكبير الخط">أ+</button>
+  <a class="iconbtn pdfbtn" href="index.html#download" aria-label="تحميل الكتيّب PDF">PDF</a>
 </header>
 <div class="layout">
   <aside class="side"><nav id="nav" aria-label="فصول الدفتر"></nav></aside>
@@ -42,8 +44,16 @@
     <div class="sheet-list" id="sheetList"></div>
   </div>
 </div>
-<script src="assets/js/data.js?v=kid9"></script>
-<script src="assets/js/book.js?v=kid9"></script>
+<button class="helpfab" data-help aria-label="أحتاج مساعدة"><img src="assets/img/i_heart2.webp" alt="">مساعدة</button>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="بحث في الدفتر" hidden>
+  <div class="srch-card">
+    <div class="srch-top"><input id="srchIn" type="search" placeholder="ابحثي في الدفتر كله…" aria-label="كلمة البحث" autocomplete="off"><button class="iconbtn" data-search-close aria-label="إغلاق">✕</button></div>
+    <div class="srch-res" id="srchRes"></div>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mcard"><button class="mx" type="button" aria-label="إغلاق">×</button><div class="mbody"></div></div></div>
+<script src="assets/js/data.js?v=v3a"></script>
+<script src="assets/js/book.js?v=v3a"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 <div class="mate-pop" id="matePop" role="dialog" aria-modal="true" aria-labelledby="mpName" hidden>
   <div class="mate-card">
