@@ -162,3 +162,31 @@ textarea.notes{min-height:52vh;background:repeating-linear-gradient(#fff 0 33px,
 @media (min-width:861px){.lp-feats,.lp-cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lp-dl .lp-btn{min-width:260px}
 .lp-dl .lp-btn small{display:block!important}
+
+/* ---- ui2: الشريط العلوي ---- */
+.bar .brand-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.bar .brand-col .prog{display:block;flex:none;width:150px;max-width:none;height:7px}
+.tools{display:flex;align-items:center;gap:8px}
+.tools .iconbtn,.fzgrp,.pdfbtn{height:42px;border-radius:14px;box-sizing:border-box}
+.tools .sbtn{padding:0 14px;gap:6px}
+.fzgrp{display:flex;align-items:center;border:1.5px solid var(--line);background:#fff;overflow:hidden}
+.fzgrp .fz{height:100%;min-width:40px;border:0;background:none;color:var(--blue-d);font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+.fzgrp .fz:hover{background:var(--blue-t)}
+.fzgrp .fzl{font-size:13px;color:var(--muted);padding:0 2px;border-inline:1.5px solid var(--line);height:100%;display:flex;align-items:center;padding:0 8px}
+.pdfbtn{display:flex;align-items:center;gap:7px;padding:0 16px;background:var(--g-pink);color:#fff!important;font-weight:800;font-size:15px;text-decoration:none!important;box-shadow:0 4px 12px rgba(214,76,140,.28)}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media (max-width:1000px){.fzgrp .fzl{display:none}}
+@media (max-width:860px), (max-height:520px) and (orientation:landscape){
+  .bar .brand-col .prog{display:none}.fzgrp{display:none!important}
+  /* ---- ui2: قائمة الفصول على الجوال ---- */
+  .sheet-list{display:flex!important;flex-direction:column;gap:6px;grid-template-columns:none}
+  .sheet-list .navhead{margin:14px 4px 2px;padding:6px 12px;font-size:14px;background:var(--pink-t);border-radius:12px;color:var(--pink-d)}
+  .sheet-list .navhead:first-of-type{margin-top:8px}
+  .sheet-list .navitem{flex-direction:row!important;align-items:center;text-align:start!important;gap:12px;padding:9px 12px!important;min-height:58px;border-radius:16px;font-size:15.5px}
+  .sheet-list .navitem img{width:40px!important;height:40px;object-fit:contain}
+  .sheet-list .navitem>span{flex:1;min-width:0}
+  .sheet-list .navitem small{font-size:12.5px;margin-top:1px}
+  .sheet-list .navitem .ok{position:static!important;margin-inline-start:auto!important;width:22px;height:22px}
+  body.sheet-on .helpfab{display:none}
+}
+@media (max-width:860px) and (min-width:560px), (max-height:520px) and (orientation:landscape){.sheet-list .navitem{min-height:54px}}

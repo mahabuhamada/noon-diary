@@ -183,7 +183,7 @@
   function navHead(t) { return '<div class="navhead">' + esc(t) + '</div>'; }
   function renderNav(cur) {
     var d = doneSet();
-    var html = '<a class="navitem' + (cur === 'home' ? ' on' : '') + '" href="#home"><img src="' + IMG + 'noon_head.webp" alt="" style="border-radius:50%">البداية<small>رسالة نون ورفقاء الرحلة</small></a>';
+    var html = '<a class="navitem' + (cur === 'home' ? ' on' : '') + '" href="#home"><img src="' + IMG + 'noon_head.webp" alt="" style="border-radius:50%"><span>البداية<small>رسالة نون ورفقاء الرحلة</small></span><i class="ok" aria-hidden="true" style="visibility:hidden"></i></a>';
     var part = 0;
     CH.forEach(function (c) {
       if (c.part !== part) {
@@ -209,7 +209,7 @@
   }
   function sheet(open) {
     var sh = document.getElementById('sheet'); if (!sh) return;
-    sh.classList.toggle('open', open); sh.setAttribute('aria-hidden', open ? 'false' : 'true');
+    sh.classList.toggle('open', open); document.body.classList.toggle('sheet-on', open); sh.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (open) { var on = sh.querySelector('.navitem.on'); if (on) on.scrollIntoView({ block: 'center' }); }
   }
   function pager(h) {
